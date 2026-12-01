@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b29">
+  <meta name="description" content="Descubra a senha de 1 a 50 e abra o cofre em até sete tentativas.">
+  <title>Cofre Secreto</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="jogo.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Cofre Secreto</h1>
+      <p>Descubra a senha de <strong>1 a 50</strong> em até <strong>7 tentativas</strong>.</p>
+    </header>
+    <div class="painel">
+      <figure id="vitrine">
+        <img id="cofre" src="cofre-fechado.png" alt="Cofre com a porta fechada" width="98" height="108">
+        <figcaption id="estado">Cofre bloqueado</figcaption>
+      </figure>
+      <section class="controles" aria-label="Controles do jogo">
+        <div id="medidor">
+          <p>Tentativas restantes <strong id="restantes">7 de 7</strong></p>
+          <div id="marcas" aria-hidden="true"></div>
+        </div>
+        <form id="palpite" novalidate>
+          <label for="numero">Seu palpite</label>
+          <div class="entrada">
+            <input id="numero" type="number" min="1" max="50" step="1" required inputmode="numeric" placeholder="1 a 50" autocomplete="off">
+            <button id="tentar">Tentar abrir</button>
+          </div>
+        </form>
+        <p id="mensagem" role="status">Digite um número inteiro para começar.</p>
+        <button type="button" class="secundario" id="reiniciar">Reiniciar jogo</button>
+      </section>
+    </div>
+  </main>
+  <dialog class="overview" id="vitoria" aria-labelledby="titulo-vitoria" aria-describedby="resultado">
+    <h2 id="titulo-vitoria">Cofre desbloqueado!</h2>
+    <p id="resultado"></p>
+    <form method="dialog"><button autofocus>Fechar</button></form>
+  </dialog>
+</body>
+</html>
